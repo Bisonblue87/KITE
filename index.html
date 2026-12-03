@@ -1,0 +1,1848 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>nDepth Security / KITE</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"status-uncertain":"#F97316","on-error":"#690005","surface-elevated":"#1E293B","on-primary-fixed-variant":"#004c6e","on-secondary-container":"#b0b2ff","on-error-container":"#ffdad6","outline":"#88929b","tertiary-fixed-dim":"#ffb86e","secondary-fixed":"#e1e0ff","primary-container":"#0ea5e9","surface":"#0b1326","surface-dim":"#0b1326","on-secondary-fixed":"#07006c","status-draft":"#F59E0B","surface-variant":"#2d3449","primary-fixed":"#c9e6ff","status-conflict":"#EF4444","border-crisp":"#334155","tertiary":"#ffb86e","on-secondary":"#1000a9","inverse-surface":"#dae2fd","tertiary-fixed":"#ffdcbd","on-tertiary-container":"#4d2b00","error-container":"#93000a","on-surface-variant":"#bec8d2","primary-fixed-dim":"#89ceff","status-superseded":"#64748B","inverse-primary":"#006591","on-tertiary-fixed-variant":"#693c00","on-secondary-fixed-variant":"#2f2ebe","on-background":"#dae2fd","on-primary-container":"#003751","surface-bright":"#31394d","secondary-container":"#3131c0","surface-container-lowest":"#060e20","primary":"#89ceff","background":"#0b1326","surface-tint":"#89ceff","surface-container-highest":"#2d3449","surface-container":"#171f33","on-surface":"#dae2fd","on-tertiary":"#492900","surface-container-high":"#222a3d","outline-variant":"#3e4850","inverse-on-surface":"#283044","tertiary-container":"#de8712","surface-container-low":"#131b2e","surface-canvas":"#0B1120","status-approved":"#10B981","secondary-fixed-dim":"#c0c1ff","on-primary-fixed":"#001e2f","on-primary":"#00344d","secondary":"#c0c1ff","error":"#ffb4ab","status-published":"#0EA5E9","on-tertiary-fixed":"#2c1600"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"1.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2rem","space-sm":"0.5rem","gutter":"1rem"},"fontFamily":{"headline-sm":["Inter"],"body-md":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"title-lg":["Inter"],"label-md":["JetBrains Mono"],"title-md":["Inter"],"headline-lg":["Inter"],"label-lg":["JetBrains Mono"],"body-sm":["Inter"],"label-sm":["JetBrains Mono"],"body-lg":["Inter"]},"fontSize":{"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-24 flex flex-col"><div class="h-10 bg-secondary-container/30 px-margin flex items-center justify-between"><div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm uppercase text-secondary">Test as role:</span><div class="flex items-center gap-space-xs"><button class="px-space-sm py-space-xs rounded-lg bg-secondary-container text-on-secondary-container font-label-sm text-label-sm" type="button">Administrator</button><button class="px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Department Reviewer</button><button class="px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Adjudicator</button><button class="px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Employee</button></div></div><div class="flex items-center gap-space-md"><span class="px-space-sm py-space-xs rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm" id="simulated-user-label">Simulated: Sarah Chen (Evaluation Lead)</span><button class="px-space-sm py-space-xs rounded-lg bg-surface-elevated text-on-surface hover:bg-surface-bright hover:text-on-surface font-label-sm text-label-sm transition-colors" id="reset-sandbox-btn" type="button">Reset Sandbox</button><button class="text-primary hover:text-white bg-primary/15 hover:bg-primary/25 px-3 py-1 text-xs font-semibold rounded transition-colors flex items-center gap-1.5 border border-primary/40" id="open-start-here-btn" type="button" onclick="const m=document.getElementById('start-here-modal');if(m){m.classList.remove('hidden');m.focus();}"><span class="material-symbols-outlined text-[15px] text-primary">help</span><span>START HERE</span></button><button class="text-slate-300 hover:text-white bg-slate-800/70 hover:bg-slate-700/80 px-3 py-1 text-xs font-medium rounded transition-colors flex items-center gap-1.5 border border-slate-700" id="open-feedback-btn" type="button"><svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Feedback</span></button></div></div></div><div class="h-14 max-w-7xl w-full mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm text-on-surface" data-path="benchmark-hub" href="#"><span class="material-symbols-outlined text-primary">shield_lock</span><span class="font-title-md text-title-md tracking-tight">nDepth Security <span class="text-on-surface-variant">/</span> <span class="text-primary">KITE</span></span></a><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="px-space-md py-space-xs font-body-sm text-body-sm bg-primary-container text-on-primary-container font-bold rounded-lg transition-colors" data-path="benchmark-hub" href="#">Benchmark Hub (60)</a><a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="reviewer-workspace" href="#">Reviewer Workspace</a><a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="adjudication-and-release" href="#">Adjudication &amp; Release</a><a class="px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="employee-qa-portal" href="#">Employee Q&amp;A Portal</a></nav></div><div class="flex items-center gap-space-md"><span class="hidden lg:inline-flex items-center px-space-sm py-space-xs rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">v1.0-RC1 • 60/60 Imported</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-24 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive Viewports Container -->
+<div class="max-w-7xl w-full mx-auto px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Active Tab 1: BENCHMARK HUB (60) -->
+<section class="flex flex-col gap-space-lg transition-all duration-200" id="tab-benchmark-hub">
+<!-- Metrics Overview Ribbon -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1 -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Benchmark Corpus</span>
+<span class="material-symbols-outlined text-primary text-[20px]">dataset</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">60</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 60 questions</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-status-approved">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>100% Import Integrity (v1.0-RC1)</span>
+</div>
+<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Review Completion</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">fact_check</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">48</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 60 evaluated</span>
+</div>
+<div class="mt-space-sm w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-status-conflict">Disagreements</span>
+<span class="material-symbols-outlined text-status-conflict text-[20px]">warning</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-status-conflict font-semibold tracking-tight">5</span>
+<span class="font-body-md text-body-md text-on-surface-variant">unresolved conflicts</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-status-conflict">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+<span>Requires Lead Adjudicator sign-off</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Employee Release</span>
+<span class="material-symbols-outlined text-status-published text-[20px]">public</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-status-published font-semibold tracking-tight">32</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 60 published</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>28 decoupled (16 draft policies held)</span>
+</div>
+</div>
+</div>
+<!-- Action & Filter Bar -->
+<div class="bg-surface-container rounded-xl p-space-md flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md shadow-sm">
+<!-- Search & Filter Controls -->
+<div class="flex flex-wrap items-center gap-space-sm flex-1">
+<div class="relative min-w-[260px] flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-canvas rounded-lg pl-9 pr-8 py-space-xs font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary border border-border-crisp/40" id="benchmark-search" placeholder="Filter questions by ID, text, domain or policy citation..." type="text">
+<button class="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface hidden" id="clear-search-btn" title="Clear search">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<select class="bg-surface-canvas rounded-lg px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none border border-border-crisp/40" id="benchmark-filter-dept">
+<option value="ALL">All Assigned Depts</option>
+<option value="SecOps / IAM">SecOps / IAM</option>
+<option value="Cloud Eng / Sec">Cloud Eng / Sec</option>
+<option value="Infosec / DR">Infosec / DR</option>
+<option value="Vendor Sec / GRC">Vendor Sec / GRC</option>
+<option value="Legal / IT Ops">Legal / IT Ops</option>
+<option value="Legal / AppSec">Legal / AppSec</option>
+<option value="Data Gov / Privacy">Data Gov / Privacy</option>
+<option value="Crypto / SecOps">Crypto / SecOps</option>
+<option value="SOC / IR">SOC / IR</option>
+<option value="IAM / Legal">IAM / Legal</option>
+</select>
+<select class="bg-surface-canvas rounded-lg px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none border border-border-crisp/40" id="benchmark-filter-status">
+<option value="ALL">All Review Statuses</option>
+<option value="Approved">Approved Only</option>
+<option value="Conflict">Conflict &amp; Disputed</option>
+<option value="Needs Rev">Needs Revision</option>
+<option value="Draft">Draft Backed</option>
+</select>
+<button class="px-space-sm py-space-xs rounded-lg bg-surface-elevated text-on-surface hover:bg-surface-container-high transition-all font-label-sm text-label-sm flex items-center gap-space-xs border border-border-crisp/40" id="filter-conflict-quick-btn">
+<span class="w-2 h-2 rounded-full bg-status-conflict"></span>
+<span id="conflict-toggle-text">Conflicts Only (5)</span>
+</button>
+<button class="px-space-sm py-space-xs rounded-lg bg-surface-canvas text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm hidden items-center gap-1 border border-border-crisp/40" id="reset-all-filters-btn">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Reset Filters</span>
+</button>
+</div>
+<!-- Global Benchmark Actions -->
+<div class="flex items-center gap-space-xs shrink-0">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-elevated text-on-surface hover:bg-surface-container-high transition-colors font-body-sm text-body-sm flex items-center gap-space-xs border border-border-crisp/40" id="open-export-modal-btn">
+<span class="material-symbols-outlined text-[16px] text-primary">download</span>
+<span>Export Packages</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 transition-opacity font-body-sm text-body-sm font-semibold flex items-center gap-space-xs" id="freeze-version-btn">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Freeze Benchmark (v1.0-RC1)</span>
+</button>
+</div>
+</div>
+<!-- Benchmark Questions Table -->
+<div class="bg-surface-elevated rounded-xl overflow-hidden shadow-sm border border-border-crisp/40">
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-space-md px-space-md w-16">ID</th>
+<th class="py-space-md px-space-md min-w-[280px]">Question &amp; Intent</th>
+<th class="py-space-md px-space-md w-36">Department(s)</th>
+<th class="py-space-md px-space-md w-32">Q. Validity</th>
+<th class="py-space-md px-space-md w-36">Answer Status</th>
+<th class="py-space-md px-space-md w-44">Source Policy</th>
+<th class="py-space-md px-space-md w-28 text-center">Emp. Pub</th>
+<th class="py-space-md px-space-md w-24 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-crisp/40 font-body-sm" id="benchmark-table-body">
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold">K01</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Privileged session timeout thresholds for cloud management consoles</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Max inactivity timeout and hard re-authentication requirement</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">SecOps / IAM</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm">Approved (3v0)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">POL-SEC-04 §3.2</div>
+                  <span class="text-status-approved text-[11px]">Approved v3.0</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&amp;A">verified</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-primary hover:underline font-label-sm text-label-sm font-semibold" data-qid="K01" data-target="employee-qa-portal">Verify Q&amp;A</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors bg-status-conflict/5">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-status-conflict font-semibold">K02</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Mandatory retention period for ephemeral container runtime audit logs</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Contradiction between 90-day SEC rule and 30-day FinOps lifecycle</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Cloud Eng / Sec</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-conflict/15 text-status-conflict font-label-sm text-label-sm">Conflict (2v1)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">POL-ENG-12 §6.1</div>
+                  <span class="text-status-uncertain text-[11px]">Draft v2.0 Pending</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-superseded text-[18px]" title="Held Draft Standard">block</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn px-space-sm py-1 rounded bg-status-conflict text-on-background font-label-sm text-label-sm font-semibold hover:opacity-90 transition-opacity" data-qid="K02" data-target="adjudication-and-release">Adjudicate</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold">K03</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Multi-factor authentication bypass protocols during disaster recovery invocation</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">CISO emergency dual-custody physical token authorization procedure</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Infosec / DR</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm">Approved (2v0)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">DR-RUN-2024 §2.4</div>
+                  <span class="text-status-approved text-[11px]">Approved v4.1</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&amp;A">verified</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="K03" data-target="reviewer-workspace">View</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors bg-status-conflict/5">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-status-conflict font-semibold">K04</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Third-party SOC-2 Type II report minimum frequency and grace period</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Procurement requests 18 months, vendor security policy mandates 12</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Vendor Sec / GRC</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-uncertain font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">edit_note</span> Needs Rev.
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-conflict/15 text-status-conflict font-label-sm text-label-sm">Disputed (1v1)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">VRM-STD-02 §9.0</div>
+                  <span class="text-status-uncertain text-[11px]">Draft Revision</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-superseded text-[18px]" title="Held Draft Standard">block</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn px-space-sm py-1 rounded bg-status-conflict text-on-background font-label-sm text-label-sm font-semibold hover:opacity-90 transition-opacity" data-qid="K04" data-target="adjudication-and-release">Adjudicate</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold">K05</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Employee personal device (BYOD) remote wipe conditions upon termination</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Containerized work profile eradication vs entire hardware reset</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Legal / IT Ops</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm">Approved (3v0)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">IT-BYOD-POL-v5</div>
+                  <span class="text-status-approved text-[11px]">Approved v5.0</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&amp;A">verified</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="K05" data-target="reviewer-workspace">View</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold">K06</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Open source software (OSS) library licensing criteria for commercial distribution</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">GPLv3 strict containment and permissible MIT/Apache dual licenses</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Legal / AppSec</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm">Approved (2v0)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">OSS-COMP-01 §4</div>
+                  <span class="text-status-approved text-[11px]">Approved v2.3</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&amp;A">verified</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="K06" data-target="reviewer-workspace">View</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-status-draft font-semibold">K07</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Data classification requirements for customer synthetic test fixtures</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Whether generated mock records inherit production classification tag</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Data Gov / Privacy</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-draft/15 text-status-draft font-label-sm text-label-sm">Draft in Review</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">DATA-CLASS-v2</div>
+                  <span class="text-status-draft text-[11px]">Draft v2.0-rc</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-superseded text-[18px]" title="Pending Ratification">pending</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="K07" data-target="reviewer-workspace">Review</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold">K08</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Cryptographic key rotation interval for customer master KMS envelopes</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Annual automated rotation schedule with zero-downtime re-wrapping</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Crypto / SecOps</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm">Approved (3v0)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">SEC-KMS-09 §1.1</div>
+                  <span class="text-status-approved text-[11px]">Approved v1.4</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&amp;A">verified</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="K08" data-target="reviewer-workspace">View</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors ">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold">K09</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Timeframe for reporting suspected social engineering or phishing to SOC</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">Immediate reporting requirement (within 60 minutes) via Slack PhishAlarm</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">SOC / IR</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm">Approved (3v0)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">IR-POL-32 §4.1</div>
+                  <span class="text-status-approved text-[11px]">Approved v3.2</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&amp;A">verified</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="K09" data-target="reviewer-workspace">Review (K14)</button>
+                </td>
+              </tr>
+            
+              <tr class="hover:bg-surface-container-high/40 transition-colors bg-status-conflict/5">
+                <td class="py-space-md px-space-md font-label-md text-label-md text-status-conflict font-semibold">K10</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">Engineering contractor access to production telemetry logs</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">VP approval gate vs explicit GDPR/SOC2 policy prohibition on raw PII</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">IAM / Legal</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 text-status-approved font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Valid
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-status-conflict/15 text-status-conflict font-label-sm text-label-sm">Conflict (2v1)</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">SEC-POL-v2.1 §4</div>
+                  <span class="text-status-conflict text-[11px]">Divergent Sources</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  <span class="material-symbols-outlined text-status-superseded text-[18px]" title="Held Draft Standard">block</span>
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  <button class="nav-switch-btn px-space-sm py-1 rounded bg-status-conflict text-on-background font-label-sm text-label-sm font-semibold hover:opacity-90 transition-opacity" data-qid="K10" data-target="adjudication-and-release">Adjudicate</button>
+                </td>
+              </tr>
+            </tbody>
+</table>
+</div>
+<!-- Table Pagination / Status Footer -->
+<div class="px-space-md py-space-sm bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant border-t border-border-crisp/40">
+<div id="filter-status-counter">Showing 10 of 60 questions (Benchmark v1.0-RC1)</div>
+<div class="flex items-center gap-space-xs" id="pagination-controls"><button class="pagination-btn px-space-sm py-1 rounded bg-surface-elevated text-on-surface font-semibold border border-border-crisp" data-page="1">1</button><button class="pagination-btn px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" data-page="2">2</button><button class="pagination-btn px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" data-page="3">3</button><button class="pagination-btn px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" data-page="4">4</button><button class="pagination-btn px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" data-page="5">5</button><button class="pagination-btn px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" data-page="6">6</button></div>
+</div>
+</div>
+</section>
+<!-- Active Tab 2: REVIEWER WORKSPACE -->
+<section class="hidden flex flex-col gap-space-lg transition-all duration-200" id="tab-reviewer-workspace">
+<!-- Split-Pane Workspace Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column: Reviewer Queue & Progress (4 Columns) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Assigned Reviewer Card -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Department Reviewer</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/30 text-secondary font-label-sm text-label-sm">SecOps Assigned</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Marcus Vance</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Senior Security Operations Specialist</div>
+</div>
+<!-- Progress & SLA Ring Visualization -->
+<div class="bg-surface-container rounded-lg p-space-md flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">SLA Window</span>
+<span class="font-title-md text-title-md text-primary font-semibold">48h Remaining</span>
+<span class="text-[12px] text-on-surface-variant">Batch due Friday 18:00 UTC</span>
+</div>
+<div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+<!-- Inline SVG ring: 25% completed (1 of 4) -->
+<svg class="w-14 h-14 -rotate-90 transform" viewBox="0 0 36 36">
+<path class="text-surface-canvas" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="25, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-on-surface font-semibold">1/4</span>
+</div>
+</div>
+</div>
+<!-- Queue List -->
+<div class="bg-surface-elevated rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="px-space-sm py-space-xs flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<span>Assigned Questions</span>
+<span>Status</span>
+</div>
+<!-- Queue item 1: Active K14 -->
+<div class="p-space-md rounded-lg bg-surface-container-high border-l-4 border-l-primary flex flex-col gap-1 cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-primary">K14 (Active)</span>
+<span class="px-space-xs py-0.5 rounded bg-status-draft/20 text-status-draft font-label-sm text-label-sm">In Progress</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface font-medium line-clamp-2">Suspected phishing escalation SLA to SOC</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Policy: Incident Response v3.2</div>
+</div>
+<!-- Queue item 2: K15 Pending -->
+<div class="p-space-md rounded-lg bg-surface-container/50 hover:bg-surface-container transition-colors flex flex-col gap-1 cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">K15</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-medium line-clamp-2">Quarterly vulnerability patch cycle SLAs for tier-1 endpoints</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Policy: Vulnerability Mgmt v2.0</div>
+</div>
+<!-- Queue item 3: K16 Pending -->
+<div class="p-space-md rounded-lg bg-surface-container/50 hover:bg-surface-container transition-colors flex flex-col gap-1 cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">K16</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-medium line-clamp-2">Remote wipe grace period for lost corporate mobile hardware</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Policy: Mobile Device Sec v1.8</div>
+</div>
+<!-- Queue item 4: K22 Completed -->
+<div class="p-space-md rounded-lg bg-surface-container/50 hover:bg-surface-container transition-colors flex flex-col gap-1 cursor-pointer opacity-75">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-status-approved">K22</span>
+<span class="px-space-xs py-0.5 rounded bg-status-approved/20 text-status-approved font-label-sm text-label-sm">Completed</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-medium line-clamp-2">Security camera footage retention protocols in tier-4 server suites</div>
+<div class="font-label-sm text-label-sm text-status-approved">Signed off: Today 11:05</div>
+</div>
+</div>
+<!-- Blind Evaluation Notice -->
+<div class="bg-surface-container rounded-xl p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">visibility_off</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Blind Review Mode Active:</strong> You are evaluating this benchmark question independently without seeing peers' reviews until adjudication.
+            </div>
+</div>
+</div>
+<!-- Right Column: Verification Form (8 Columns) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Phase 01: Question Validation Card -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold">PHASE 01</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Question Validation &amp; Realism</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Question ID: <strong class="text-on-surface">K14</strong></span>
+</div>
+<!-- Question Prompt Box -->
+<div class="bg-surface-canvas rounded-lg p-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Evaluated Question:</div>
+<div class="font-title-lg text-title-lg text-on-surface font-semibold">"What is the maximum timeframe for reporting a suspected phishing incident to the SOC?"</div>
+</div>
+<!-- Judgment Radio Pill Options -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Is this question realistic and clearly scoped?</label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<label class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-start gap-space-sm transition-colors border-2 border-primary">
+<input checked="" class="mt-1 accent-primary" name="q-val-k14" type="radio" value="legitimate">
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">Legitimate</div>
+<div class="text-[12px] text-on-surface-variant">Real enterprise scenario, accurate terminology.</div>
+</div>
+</label>
+<label class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-start gap-space-sm transition-colors border-2 border-transparent">
+<input class="mt-1 accent-primary" name="q-val-k14" type="radio" value="needs-revision">
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">Needs Revision</div>
+<div class="text-[12px] text-on-surface-variant">Ambiguous phrasing or unclear context.</div>
+</div>
+</label>
+<label class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-start gap-space-sm transition-colors border-2 border-transparent">
+<input class="mt-1 accent-primary" name="q-val-k14" type="radio" value="replace">
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">Replace / Exclude</div>
+<div class="text-[12px] text-on-surface-variant">Outdated premise or duplicate intent.</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Optional suggested wording & Department reallocation -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Suggested Refinement (Optional)</label>
+<input class="bg-surface-canvas rounded-lg px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary" placeholder="e.g. Specify whether employee is on or off VPN..." type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Department Reassignment (Optional)</label>
+<select class="bg-surface-canvas rounded-lg px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none">
+<option selected="">Confirm Assigned: SecOps / Incident Response</option>
+<option>Reassign to Legal &amp; Regulatory Compliance</option>
+<option>Reassign to IT Service Desk</option>
+<option>Reassign to People / HR Operations</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Phase 02: Expected Answer & Citation Grounding -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">PHASE 02</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Answer Verification &amp; Grounding</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1" id="toggle-reveal-answer">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span id="reveal-btn-text">Answer Revealed</span>
+</button>
+</div>
+<!-- Benchmark Target Answer Box -->
+<div class="bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-xs" id="expected-answer-card">
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Benchmark Verbatim Answer:</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                "Employees must report any suspected phishing or social engineering message immediately upon discovery, and in no event later than <strong>60 minutes</strong> after receiving or noticing the communication. Reports must be logged via the Slack <em>#phish-alarm</em> bot or by forwarding the email as an attachment to <code>soc@ndepth.internal</code>."
+              </p>
+</div>
+<!-- Citation Inspector Card -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">menu_book</span>
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">Incident Response Policy v3.2</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Section 4.1 "Triage &amp; Timelines", Page 12 • Active in Production</div>
+</div>
+</div>
+<button class="px-space-sm py-1.5 rounded bg-surface-elevated text-primary hover:bg-surface-bright font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1 shrink-0" id="inspect-source-policy-btn">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Inspect Source (§4.1)</span>
+</button>
+</div>
+<!-- Source Policy Status Assessment -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Answer Accuracy Judgment</label>
+<div class="flex gap-space-xs">
+<label class="flex-1 text-center py-space-xs rounded bg-surface-container hover:bg-surface-container-high cursor-pointer font-label-sm text-label-sm text-status-approved border-2 border-status-approved">
+<input checked="" class="hidden" name="ans-eval" type="radio" value="correct">
+                    Correct
+                  </label>
+<label class="flex-1 text-center py-space-xs rounded bg-surface-container hover:bg-surface-container-high cursor-pointer font-label-sm text-label-sm text-status-uncertain border-2 border-transparent">
+<input class="hidden" name="ans-eval" type="radio" value="needs-rev">
+                    Needs Revision
+                  </label>
+<label class="flex-1 text-center py-space-xs rounded bg-surface-container hover:bg-surface-container-high cursor-pointer font-label-sm text-label-sm text-status-conflict border-2 border-transparent">
+<input class="hidden" name="ans-eval" type="radio" value="unverified">
+                    Unverified
+                  </label>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Source Document State</label>
+<select class="bg-surface-canvas rounded-lg px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none">
+<option selected="">Approved Policy (Legally Enforceable)</option>
+<option>Draft Revision (Not yet ratified)</option>
+<option>Superseded / Legacy Procedure</option>
+<option>Uncertain / Needs Legal Audit</option>
+</select>
+</div>
+</div>
+<!-- Notes & Reviewer Commentary -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Reviewer Audit Commentary</label>
+<textarea class="w-full bg-surface-canvas rounded-lg p-space-sm font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Provide context regarding recent policy revisions or specific exceptions... (Marcus Vance, SecOps)" rows="3">Verified against latest SOC handbook. 60-minute window matches Tier-1 PagerDuty triage rule. Zero discrepancies found.</textarea>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="bg-surface-elevated rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-status-approved animate-pulse"></span>
+<span>Draft auto-saved at 14:22 UTC (Local Cache)</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm transition-colors">
+                Save Progress
+              </button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 font-body-sm text-body-sm font-semibold transition-opacity flex items-center gap-space-xs" id="submit-review-btn">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submit Completed Review</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Tab 3: ADJUDICATION & RELEASE -->
+<section class="hidden flex flex-col gap-space-lg transition-all duration-200" id="tab-adjudication-and-release">
+<!-- Top Adjudication Case Header -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-status-conflict/20 text-status-conflict font-label-md text-label-md font-semibold">K19 • REVIEWER CONFLICT</span>
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Domain: Production Access &amp; IAM</span>
+<span class="font-label-sm text-label-sm text-status-conflict flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bolt</span> 2 Divergent Reviews
+            </span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1">
+            "Can engineering contractors access production customer logs with manager approval?"
+          </div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Benchmark Progress</div>
+<div class="font-title-md text-title-md text-on-surface font-semibold">42 / 60 Resolved</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm text-primary font-bold">
+            70%
+          </div>
+</div>
+</div>
+<!-- Conflicting Reviewer Evidence Split Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Reviewer A Position -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md border-t-2 border-t-status-conflict">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-status-conflict text-[20px]">person</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Reviewer A • IT Security (SOC)</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-conflict/15 text-status-conflict font-label-sm text-label-sm font-semibold">Needs Revision</span>
+</div>
+<div class="text-on-surface-variant text-[13px]">Marcus Vance • Submitted 2 days ago</div>
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Reviewer Interpretation:</span>
+<p class="font-body-sm text-body-sm text-on-surface italic">
+                "Contractors are explicitly barred from unmasked production telemetry under SEC-POL-v2.1 §4.2. A simple manager approval is not sufficient; an emergency VP sign-off plus zero-data-PII tokenization is mandated."
+              </p>
+</div>
+</div>
+<div class="bg-surface-canvas rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">description</span>
+<span class="text-on-surface font-medium">SEC-POL-v2.1 §4.2</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-draft/20 text-status-draft font-label-sm text-label-sm">Draft Policy</span>
+</div>
+</div>
+<!-- Reviewer B Position -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md border-t-2 border-t-status-approved">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-status-approved text-[20px]">person</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Reviewer B • Legal &amp; Compliance</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-approved/15 text-status-approved font-label-sm text-label-sm font-semibold">Approved (Current)</span>
+</div>
+<div class="text-on-surface-variant text-[13px]">Elena Rostova • Submitted yesterday</div>
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Reviewer Interpretation:</span>
+<p class="font-body-sm text-body-sm text-on-surface italic">
+                "Under current LEG-COMP-2024 §8.1, contractors with signed Data Processing Addendums (DPAs) can access sanitized logs with Director-level written concurrence for critical bug fixes."
+              </p>
+</div>
+</div>
+<div class="bg-surface-canvas rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">description</span>
+<span class="text-on-surface font-medium">LEG-COMP-2024 §8.1</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-approved/20 text-status-approved font-label-sm text-label-sm">Published Policy</span>
+</div>
+</div>
+</div>
+<!-- Discrepancy Conflict Banner -->
+<div class="bg-secondary-container/20 rounded-xl p-space-md flex items-center gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[28px] shrink-0">sync_problem</span>
+<div class="flex-1 font-body-sm text-body-sm">
+<strong class="text-on-surface">Policy Version Desynchronization Detected:</strong> Reviewer A evaluated against pending <em>SEC-POL-v2.1 (Draft)</em>, while Reviewer B evaluated against active <em>LEG-COMP-2024 (Ratified)</em>. Adjudication must determine whether the benchmark accepts the forward-looking draft standard or holds current ratified release.
+        </div>
+</div>
+<!-- Adjudicator Decision & Decoupled State Machine Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left: Final Binding Wording Form (7 cols) -->
+<div class="lg:col-span-7 bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Adjudicator Resolution Workspace</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lead: Sarah Chen</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Final Binding Benchmark Answer Text</label>
+<textarea class="w-full bg-surface-canvas rounded-lg p-space-sm font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary" id="adjudicated-text-area" rows="4">No. Direct contractor access to raw customer logs is restricted. Exception granted only with dual-sign-off from Department VP and Data Privacy Officer, restricted to ephemeral sanitized containers with strict 4-hour automatic revocation.</textarea>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Resolution Rationale &amp; Audit Trail</label>
+<textarea class="w-full bg-surface-canvas rounded-lg p-space-sm font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary" rows="3">Harmonized SEC-POL-v2.1 and LEG-COMP-2024. Benchmark reflects impending Q3 compliance mandate. Employee Portal release remains blocked until SEC-POL-v2.1 clears formal CISO sign-off.</textarea>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+<span>Approver: Sarah Chen (Evaluation Lead)</span>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 font-body-sm text-body-sm font-semibold transition-opacity flex items-center gap-space-xs" id="save-adjudication-btn">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Record Adjudication Decision</span>
+</button>
+</div>
+</div>
+<!-- Right: Decoupled State Machine (4 Independent Gates) (5 cols) -->
+<div class="lg:col-span-5 bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Decoupled State Machine</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">4 Independent Gates</span>
+</div>
+<!-- Gates List -->
+<div class="flex flex-col gap-space-sm">
+<!-- Gate 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-approved text-[20px]">check_circle</span>
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">1. Question Validation</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Syntactic &amp; Domain Clarity</div>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-approved/20 text-status-approved font-label-sm text-label-sm font-semibold">APPROVED</span>
+</div>
+<!-- Gate 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-approved text-[20px]">check_circle</span>
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">2. Benchmark Target Answer</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Ground Truth for LLM Eval</div>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-approved/20 text-status-approved font-label-sm text-label-sm font-semibold">APPROVED</span>
+</div>
+<!-- Gate 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-draft text-[20px]">pending</span>
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">3. Source Policy Ratification</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">SEC-POL-v2.1 §4.2</div>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-draft/20 text-status-draft font-label-sm text-label-sm font-semibold">DRAFT ONLY</span>
+</div>
+<!-- Gate 4 (Employee Release) -->
+<div class="p-space-sm rounded-lg bg-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-conflict text-[20px]">gpp_bad</span>
+<div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">4. Employee Publication</div>
+<div class="font-label-sm text-label-sm text-status-conflict">HELD: Do Not Expose Draft Standard</div>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-status-conflict/20 text-status-conflict font-label-sm text-label-sm font-semibold">WITHHELD</span>
+</div>
+</div>
+<!-- Dual Toggle Controls -->
+<div class="bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Approve for Benchmark Corpus</span>
+<input checked="" class="w-5 h-5 accent-primary cursor-pointer" type="checkbox">
+</div>
+<div class="flex items-center justify-between opacity-60">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Authorize Employee Portal Release</span>
+<input class="w-5 h-5 accent-primary cursor-not-allowed" disabled="" type="checkbox">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant italic">Employee release is blocked automatically while Gate 3 remains in Draft status.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Tab 4: EMPLOYEE Q&A PORTAL -->
+<section class="hidden flex flex-col gap-space-lg transition-all duration-200" id="tab-employee-qa-portal">
+<!-- Search Banner & Intent Query -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-primary uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Policy Grounded Employee Knowledge Service</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Ask KITE anything about nDepth Security policies</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Answers are strictly verified against ratified enterprise documents with zero synthetic hallucination.</p>
+</div>
+<!-- Query Input Bar -->
+<div class="flex flex-col sm:flex-row gap-space-xs">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-canvas rounded-lg pl-11 pr-4 py-space-sm font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border border-border-crisp/40" id="qa-search-input" type="text" value="What is the maximum allowed session timeout for privileged cloud console access?">
+</div>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 font-body-md text-body-md font-semibold transition-opacity flex items-center justify-center gap-space-xs shrink-0" id="qa-submit-btn">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>Ask KITE</span>
+</button>
+</div>
+<!-- Example Query Pills -->
+<div class="flex flex-wrap items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>Try asking:</span>
+<button class="qa-preset-pill px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" data-query="What is the maximum allowed session timeout for privileged cloud console access?">K01 Cloud timeout</button>
+<button class="qa-preset-pill px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" data-query="What is the maximum timeframe for reporting a suspected phishing incident to the SOC?">K09 Phishing SLA</button>
+<button class="qa-preset-pill px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" data-query="Can engineering contractors access production customer logs with manager approval?">K19 Contractor prod logs</button>
+<button class="qa-preset-pill px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" data-query="How many PTO days do I have left this year?">Check personal PTO balance</button>
+</div>
+</div>
+<!-- Live Dual-Verification Answer Cards for K01 -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg" id="qa-results-container">
+<!-- Left: Department-Approved Ground Truth (6 cols) -->
+<div class="lg:col-span-6 bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-0.5 rounded bg-status-approved/20 text-status-approved font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span> Department-Approved Ground Truth
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ref: <strong class="text-on-surface">K01</strong></span>
+</div>
+<!-- Verbatim Wording -->
+<div class="bg-surface-canvas rounded-lg p-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Ratified Enterprise Policy Text:</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                "Privileged cloud management console sessions (AWS Management Console, Azure Portal, GCP Console) must enforce an inactivity timeout not exceeding <strong>15 minutes</strong>. A hard re-authentication requirement with multi-factor authentication (MFA) must be enforced every <strong>8 hours</strong> regardless of continuous activity. Break-glass emergency roles are restricted to a non-renewable maximum duration of <strong>60 minutes</strong>."
+              </p>
+</div>
+<!-- Citation Metadata -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Source Policy Citation:</span>
+<span class="font-medium text-primary">POL-SEC-04 §3.2, p. 14</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Policy Ratification Status:</span>
+<span class="text-status-approved font-semibold">Active &amp; Approved v3.0</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">SecOps Department Sign-off:</span>
+<span class="text-on-surface">Marcus Vance (Reviewer Lead)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm">
+<button class="text-primary hover:underline flex items-center gap-1" id="copy-verbatim-btn">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy verbatim text</span>
+</button>
+<span class="text-on-surface-variant">Last verified: 3 days ago</span>
+</div>
+</div>
+<!-- Right: AI-Generated Plain Summary & Breakdown (6 cols) -->
+<div class="lg:col-span-6 bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span> AI-Generated Plain Summary
+              </span>
+<span class="font-label-sm text-label-sm text-status-approved flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Zero Deviation Verified
+              </span>
+</div>
+<!-- LLM Output -->
+<div class="bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Operational Summary for Engineers:</div>
+<ul class="font-body-md text-body-md text-on-surface space-y-2 list-disc list-inside">
+<li><strong class="text-primary">15-minute idle limit:</strong> Your cloud browser tabs will log out automatically if you step away.</li>
+<li><strong class="text-primary">8-hour absolute shift cap:</strong> Even if actively working, you must re-authenticate with your YubiKey/MFA once every 8 hours.</li>
+<li><strong class="text-primary">Emergency Break-Glass:</strong> Grants 60 minutes only; after 1 hour the session terminates automatically without extension.</li>
+</ul>
+</div>
+<!-- Guardrail Checklist -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center justify-between text-on-surface">
+<span class="flex items-center gap-1 text-status-approved">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Grounded strictly in POL-SEC-04
+                </span>
+<span class="text-on-surface-variant">GPT-4o-gov</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="flex items-center gap-1 text-status-approved">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Prohibited ungrounded advice filter: Active
+                </span>
+<span class="text-on-surface-variant">Deterministic</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Was this summary helpful?</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">thumb_up</span> Yes
+              </button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">flag</span> Report Discrepancy
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Out-of-Scope & Abstention Guardrails Showcase -->
+<div class="bg-surface-elevated rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-title-md text-title-md text-on-surface font-semibold">
+<span class="material-symbols-outlined text-status-uncertain">fence</span>
+<span>Abstention Boundaries &amp; Out-of-Scope Guardrails</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Zero Hallucination Protocol</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Boundary 1: Withheld Draft Standard -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs text-status-conflict font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">visibility_off</span>
+<span>Withheld Draft Standard (K19)</span>
+</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface">Contractor log access queries are safely withheld</div>
+<p class="text-[12px] text-on-surface-variant">Because SEC-POL-v2.1 is unratified, KITE directs users to current LEG-COMP-2024 without exposing draft rules.</p>
+</div>
+<span class="font-label-sm text-label-sm text-status-approved">Status: Decoupled Gate 4 Enforced</span>
+</div>
+<!-- Boundary 2: Non-Security Redirection -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">shuffle</span>
+<span>Personal Data &amp; HR Redirection</span>
+</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface">Queries like "Check personal PTO balance"</div>
+<p class="text-[12px] text-on-surface-variant">KITE immediately abstains and routes the user to Workday HRIS. It never hallucinates individual records.</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary">Redirect: workday.ndepth.internal</span>
+</div>
+<!-- Boundary 3: Exception Routing -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs text-status-draft font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+<span>Formal Exception Requests</span>
+</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface">Queries asking to override or bypass policy</div>
+<p class="text-[12px] text-on-surface-variant">KITE explicitly clarifies that an AI cannot authorize waivers, auto-generating a Jira Sec-Req ticket link.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Action: Auto-routes to Jira SEC-REQ</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive Feedback Modal Dialog -->
+<div class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="feedback-modal">
+<div class="bg-surface-elevated rounded-xl max-w-xl w-full p-space-lg shadow-2xl flex flex-col gap-space-md border border-border-crisp relative">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">feedback</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Submit Application Feedback</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Help us improve KITE Governance &amp; Employee Q&amp;A</p>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" id="close-feedback-modal-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Active Simulated Role Badge -->
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded bg-secondary-container/30 text-secondary font-label-sm text-label-sm font-medium flex items-center gap-1.5 border border-secondary/20" id="feedback-role-badge">
+<span class="material-symbols-outlined text-[14px]">account_circle</span>
+<span id="feedback-role-badge-text">Simulated as: Sarah Chen (Evaluation Lead) (Administrator)</span>
+</span>
+<span class="text-[11px] text-on-surface-variant" id="feedback-context-preview">Active View: Benchmark Hub (v1.0-RC1)</span>
+</div>
+<!-- Category Selector / Radio Pills -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Feedback Category</label>
+<div class="grid grid-cols-2 gap-2" id="feedback-categories-container">
+<label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-center gap-2 border border-primary text-on-surface transition-colors feedback-category-label">
+<input checked="" class="accent-primary" name="feedback-category" type="radio" value="General Suggestion">
+<span class="font-body-sm text-body-sm font-medium">General Suggestion</span>
+</label>
+<label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-center gap-2 border border-border-crisp/50 text-on-surface-variant transition-colors feedback-category-label">
+<input class="accent-primary" name="feedback-category" type="radio" value="Incorrect Answer / Policy">
+<span class="font-body-sm text-body-sm font-medium">Incorrect Answer / Policy</span>
+</label>
+<label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-center gap-2 border border-border-crisp/50 text-on-surface-variant transition-colors feedback-category-label">
+<input class="accent-primary" name="feedback-category" type="radio" value="Workflow / Usability">
+<span class="font-body-sm text-body-sm font-medium">Workflow / Usability</span>
+</label>
+<label class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-center gap-2 border border-border-crisp/50 text-on-surface-variant transition-colors feedback-category-label">
+<input class="accent-primary" name="feedback-category" type="radio" value="Bug Report">
+<span class="font-body-sm text-body-sm font-medium">Bug Report</span>
+</label>
+</div>
+</div>
+<!-- Textarea -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" for="feedback-textarea">Description</label>
+<textarea class="w-full bg-surface-canvas rounded-lg p-space-sm font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary border border-border-crisp/40 min-h-[110px] resize-y" id="feedback-textarea" placeholder="Describe your feedback, report an issue, or suggest an enhancement..."></textarea>
+</div>
+<!-- Context Checkbox -->
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded accent-primary bg-surface-canvas border-border-crisp" id="feedback-attach-context" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Include active tab &amp; question context in report</span>
+</label>
+<!-- Modal Actions -->
+<div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-border-crisp/40">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm transition-colors" id="cancel-feedback-btn">
+Cancel
+</button>
+<button class="px-space-lg py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 font-body-sm text-body-sm font-semibold transition-opacity flex items-center gap-space-xs" id="submit-feedback-btn">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submit Feedback</span>
+</button>
+</div>
+</div>
+</div><div class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="start-here-modal" tabindex="-1" onclick="if(event.target===this)this.classList.add('hidden')" onkeydown="if(event.key==='Escape')this.classList.add('hidden')"><div class="bg-surface-elevated rounded-xl max-w-2xl w-full p-space-lg shadow-2xl flex flex-col gap-space-md border border-border-crisp relative max-h-[90vh] overflow-y-auto"><div class="flex items-start justify-between gap-space-sm"><div class="flex flex-col gap-0.5"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[22px]">help</span><h3 class="font-title-lg text-title-lg text-on-surface font-semibold">KITE Governance — Quick Start Guide</h3></div><p class="font-body-sm text-body-sm text-on-surface-variant">Follow these 5 steps to explore the benchmark governance and employee Q&amp;A workflow.</p></div><button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" id="close-start-here-modal-btn" type="button" onclick="document.getElementById('start-here-modal').classList.add('hidden')"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="flex flex-col gap-space-sm"><div class="p-space-sm rounded-lg bg-surface-container border border-border-crisp/40 flex items-start gap-space-sm"><span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">1</span><div><div class="font-body-sm text-body-sm font-semibold text-on-surface">Test &amp; Switch Roles</div><div class="text-[12px] text-on-surface-variant">Use the top utility bar to switch between <strong>Administrator</strong>, <strong>Department Reviewer</strong>, <strong>Adjudicator</strong>, and <strong>Employee</strong>. Use <strong>Reset Sandbox</strong> to restore defaults or <strong>Feedback</strong> to log notes.</div></div></div><div class="p-space-sm rounded-lg bg-surface-container border border-border-crisp/40 flex items-start gap-space-sm"><span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">2</span><div><div class="font-body-sm text-body-sm font-semibold text-on-surface">Manage &amp; Filter the 60 Questions</div><div class="text-[12px] text-on-surface-variant">In <strong>Benchmark Hub (60)</strong>, monitor corpus KPIs, search by ID/keyword/policy, filter by Department or Review Status, or toggle <strong>Conflicts Only (5)</strong> to isolate divergent reviews.</div></div></div><div class="p-space-sm rounded-lg bg-surface-container border border-border-crisp/40 flex items-start gap-space-sm"><span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">3</span><div><div class="font-body-sm text-body-sm font-semibold text-on-surface">Validate Questions &amp; Sources</div><div class="text-[12px] text-on-surface-variant">In <strong>Reviewer Workspace</strong>, complete blind reviews: validate question realism (Phase 01), then verify the verbatim answer and source policy citation (Phase 02) before submitting.</div></div></div><div class="p-space-sm rounded-lg bg-surface-container border border-border-crisp/40 flex items-start gap-space-sm"><span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">4</span><div><div class="font-body-sm text-body-sm font-semibold text-on-surface">Resolve Conflicts &amp; Authorize Release</div><div class="text-[12px] text-on-surface-variant">In <strong>Adjudication &amp; Release</strong>, compare conflicting reviewer positions, record a binding answer, and manage the <strong>4 independent status gates</strong>. Use <strong>Export Packages</strong> or <strong>Freeze Benchmark</strong> from the Hub.</div></div></div><div class="p-space-sm rounded-lg bg-surface-container border border-border-crisp/40 flex items-start gap-space-sm"><span class="px-space-xs py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-semibold shrink-0">5</span><div><div class="font-body-sm text-body-sm font-semibold text-on-surface">Test the Employee Experience</div><div class="text-[12px] text-on-surface-variant">In <strong>Employee Q&amp;A Portal</strong>, run queries or preset pills to compare <strong>Department-Approved Ground Truth</strong> wording against the <strong>AI-Generated Plain Summary</strong> and abstention guardrails.</div></div></div></div><div class="flex items-center justify-end pt-space-xs border-t border-border-crisp/40"><button class="px-space-lg py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 font-body-sm text-body-sm font-semibold transition-opacity" id="got-it-start-here-btn" type="button" onclick="document.getElementById('start-here-modal').classList.add('hidden')">Got it</button></div></div></div>
+<!-- Interactive Export Drawer Modal (Triggered by "Export Packages") -->
+<div class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="export-modal">
+<div class="bg-surface-elevated rounded-xl max-w-xl w-full p-space-lg shadow-xl flex flex-col gap-space-lg border border-border-crisp">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">archive</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">Export KITE Benchmark Packages</span>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="close-export-modal-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Select the target distribution artifact for the currently frozen benchmark version <strong class="text-on-surface">v1.0-RC1 (60 items)</strong>.
+      </p>
+<!-- Package Selection Options -->
+<div class="flex flex-col gap-space-sm">
+<!-- Package 1 -->
+<label class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-start gap-space-sm transition-colors border-2 border-primary">
+<input checked="" class="mt-1 accent-primary" name="export-pkg" type="radio" value="reviewer">
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Full Reviewer Evaluation Package</span>
+<span class="font-label-sm text-label-sm text-primary">ZIP (14.2 MB)</span>
+</div>
+<div class="text-[12px] text-on-surface-variant">Contains all 60 questions, unredacted answers, citations, reviewer notes, and unresolved conflict audits.</div>
+</div>
+</label>
+<!-- Package 2 -->
+<label class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-start gap-space-sm transition-colors border-2 border-transparent">
+<input class="mt-1 accent-primary" name="export-pkg" type="radio" value="participant">
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Test Participant &amp; LLM Benchmark Dataset</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">JSONL (2.1 MB)</span>
+</div>
+<div class="text-[12px] text-on-surface-variant">Blind questions and ground-truth answer strings strictly formatted for automated LLM evaluation harnesses.</div>
+</div>
+</label>
+<!-- Package 3 -->
+<label class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer flex items-start gap-space-sm transition-colors border-2 border-transparent">
+<input class="mt-1 accent-primary" name="export-pkg" type="radio" value="published">
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Published Knowledge Base Package (32 items)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MD / JSON (840 KB)</span>
+</div>
+<div class="text-[12px] text-on-surface-variant">Contains exclusively the 32 employee-authorized ratified answers; excludes all held draft policies and disputed items.</div>
+</div>
+</label>
+</div>
+<!-- Export Drawer Actions -->
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm" id="cancel-export-btn">
+          Cancel
+        </button>
+<button class="px-space-lg py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-95 font-body-sm text-body-sm font-semibold flex items-center gap-space-xs" id="trigger-download-btn">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Download Selected Package</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification Toast Container -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toast-container"></div>
+<!-- Interactive Client-side Script -->
+<script>
+    (function () {
+      // 60-Item Corpus Benchmark Data
+      const benchmarkData = [
+        { id: "K01", title: "Privileged session timeout thresholds for cloud management consoles", intent: "Max inactivity timeout and hard re-authentication requirement", dept: "SecOps / IAM", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "POL-SEC-04 §3.2", policySub: "Approved v3.0", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "employee-qa-portal", actionLabel: "Verify Q&A" },
+        { id: "K02", title: "Mandatory retention period for ephemeral container runtime audit logs", intent: "Contradiction between 90-day SEC rule and 30-day FinOps lifecycle", dept: "Cloud Eng / Sec", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Conflict (2v1)", statusType: "Conflict", statusBadge: "bg-status-conflict/15 text-status-conflict", policy: "POL-ENG-12 §6.1", policySub: "Draft v2.0 Pending", policySubClass: "text-status-uncertain", pub: false, isConflict: true, targetTab: "adjudication-and-release", actionLabel: "Adjudicate" },
+        { id: "K03", title: "Multi-factor authentication bypass protocols during disaster recovery invocation", intent: "CISO emergency dual-custody physical token authorization procedure", dept: "Infosec / DR", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (2v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "DR-RUN-2024 §2.4", policySub: "Approved v4.1", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K04", title: "Third-party SOC-2 Type II report minimum frequency and grace period", intent: "Procurement requests 18 months, vendor security policy mandates 12", dept: "Vendor Sec / GRC", qVal: "Needs Rev.", qValIcon: "edit_note", qValClass: "text-status-uncertain", status: "Disputed (1v1)", statusType: "Conflict", statusBadge: "bg-status-conflict/15 text-status-conflict", policy: "VRM-STD-02 §9.0", policySub: "Draft Revision", policySubClass: "text-status-uncertain", pub: false, isConflict: true, targetTab: "adjudication-and-release", actionLabel: "Adjudicate" },
+        { id: "K05", title: "Employee personal device (BYOD) remote wipe conditions upon termination", intent: "Containerized work profile eradication vs entire hardware reset", dept: "Legal / IT Ops", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "IT-BYOD-POL-v5", policySub: "Approved v5.0", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K06", title: "Open source software (OSS) library licensing criteria for commercial distribution", intent: "GPLv3 strict containment and permissible MIT/Apache dual licenses", dept: "Legal / AppSec", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (2v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "OSS-COMP-01 §4", policySub: "Approved v2.3", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K07", title: "Data classification requirements for customer synthetic test fixtures", intent: "Whether generated mock records inherit production classification tag", dept: "Data Gov / Privacy", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Draft in Review", statusType: "Draft", statusBadge: "bg-status-draft/15 text-status-draft", policy: "DATA-CLASS-v2", policySub: "Draft v2.0-rc", policySubClass: "text-status-draft", pub: "pending", isConflict: false, targetTab: "reviewer-workspace", actionLabel: "Review" },
+        { id: "K08", title: "Cryptographic key rotation interval for customer master KMS envelopes", intent: "Annual automated rotation schedule with zero-downtime re-wrapping", dept: "Crypto / SecOps", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "SEC-KMS-09 §1.1", policySub: "Approved v1.4", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K09", title: "Timeframe for reporting suspected social engineering or phishing to SOC", intent: "Immediate reporting requirement (within 60 minutes) via Slack PhishAlarm", dept: "SOC / IR", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "IR-POL-32 §4.1", policySub: "Approved v3.2", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "Review (K14)" },
+        { id: "K10", title: "Engineering contractor access to production telemetry logs", intent: "VP approval gate vs explicit GDPR/SOC2 policy prohibition on raw PII", dept: "IAM / Legal", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Conflict (2v1)", statusType: "Conflict", statusBadge: "bg-status-conflict/15 text-status-conflict", policy: "SEC-POL-v2.1 §4", policySub: "Divergent Sources", policySubClass: "text-status-conflict", pub: false, isConflict: true, targetTab: "adjudication-and-release", actionLabel: "Adjudicate" },
+        // Expanded 11-60 corpus data
+        { id: "K11", title: "SaaS vendor subprocessor notification requirements and client grace SLA", intent: "Mandated 30-day prior written notice for data subprocessor additions", dept: "Vendor Sec / GRC", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (2v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "DPA-PROC-2023 §7", policySub: "Approved v1.2", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K12", title: "Employee off-boarding immediate credential revocation SLA thresholds", intent: "SOC tier-1 requirement to lock Okta SSO identity within 15 minutes", dept: "SecOps / IAM", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "IAM-OFF-08 §2.1", policySub: "Approved v4.0", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K13", title: "Customer production database snapshot export to non-US jurisdictions", intent: "EU Data Residency cross-border transfer prohibition under GDPR standard", dept: "Data Gov / Privacy", qVal: "Needs Rev.", qValIcon: "edit_note", qValClass: "text-status-uncertain", status: "Conflict (1v1)", statusType: "Conflict", statusBadge: "bg-status-conflict/15 text-status-conflict", policy: "PRIV-CROSS-01 §3", policySub: "Draft Revision", policySubClass: "text-status-uncertain", pub: false, isConflict: true, targetTab: "adjudication-and-release", actionLabel: "Adjudicate" },
+        { id: "K14", title: "Maximum timeframe for reporting suspected phishing incident to SOC", intent: "Verbatim 60-minute window confirmation via #phish-alarm or soc@ndepth.internal", dept: "SOC / IR", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Draft in Review", statusType: "Draft", statusBadge: "bg-status-draft/15 text-status-draft", policy: "Incident Response v3.2", policySub: "Draft Review", policySubClass: "text-status-draft", pub: "pending", isConflict: false, targetTab: "reviewer-workspace", actionLabel: "Review (Active)" },
+        { id: "K15", title: "Quarterly vulnerability patch cycle SLAs for tier-1 endpoints", intent: "Mandatory 14-day zero-day SLA vs 30-day scheduled operating system update", dept: "SecOps / IAM", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (2v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "SEC-VULN-2024 §3", policySub: "Approved v2.0", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K16", title: "Remote wipe grace period for lost or stolen corporate mobile hardware", intent: "Zero-grace instant remote cryptographic wipe upon loss notification", dept: "Legal / IT Ops", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (2v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "Mobile Device Sec v1.8", policySub: "Approved v1.8", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K17", title: "Customer encryption key escrow procedures in case of subpoena", intent: "Legal department dual-signoff and CISO physical key retrieval protocol", dept: "Legal / AppSec", qVal: "Needs Rev.", qValIcon: "edit_note", qValClass: "text-status-uncertain", status: "Needs Rev.", statusType: "Needs Rev", statusBadge: "bg-status-uncertain/15 text-status-uncertain", policy: "LEGAL-SUBPOENA-4", policySub: "Draft Update", policySubClass: "text-status-uncertain", pub: false, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "Review" },
+        { id: "K18", title: "Production Bastion host SSH key algorithmic constraints", intent: "Ed25519 or RSA 4096-bit minimum key length enforcement on all hosts", dept: "Cloud Eng / Sec", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "POL-ENG-05 §1.2", policySub: "Approved v3.1", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" },
+        { id: "K19", title: "Can engineering contractors access production customer logs with manager approval?", intent: "VP approval gate vs GDPR/SOC2 policy prohibition on raw PII access", dept: "IAM / Legal", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Conflict (2v1)", statusType: "Conflict", statusBadge: "bg-status-conflict/15 text-status-conflict", policy: "SEC-POL-v2.1 §4", policySub: "Divergent Sources", policySubClass: "text-status-conflict", pub: false, isConflict: true, targetTab: "adjudication-and-release", actionLabel: "Adjudicate" },
+        { id: "K20", title: "TLS version negotiation deprecation policy on external ingress ALB endpoints", intent: "Enforce TLS 1.3 default with TLS 1.2 legacy fallback; TLS 1.0/1.1 blocked", dept: "Cloud Eng / Sec", qVal: "Valid", qValIcon: "check_circle", qValClass: "text-status-approved", status: "Approved (3v0)", statusType: "Approved", statusBadge: "bg-status-approved/15 text-status-approved", policy: "POL-SEC-09 §2.0", policySub: "Approved v2.5", policySubClass: "text-status-approved", pub: true, isConflict: false, targetTab: "reviewer-workspace", actionLabel: "View" }
+      ];
+
+      // Add remaining 21-60 mock rows to reach total 60 items
+      for (let i = 21; i <= 60; i++) {
+        const idStr = `K${i < 10 ? '0' + i : i}`;
+        const deptPool = ["SecOps / IAM", "Cloud Eng / Sec", "Infosec / DR", "Vendor Sec / GRC", "Legal / IT Ops", "Legal / AppSec", "Data Gov / Privacy", "Crypto / SecOps", "SOC / IR", "IAM / Legal"];
+        const dept = deptPool[i % deptPool.length];
+        const isAppr = i % 3 !== 0;
+        const isDraft = i % 7 === 0;
+        const isConflict = i === 31 || i === 47; // Total 5 conflicts (K02, K04, K10, K19, K31, K47)
+
+        let status = isConflict ? "Conflict (2v1)" : (isDraft ? "Draft in Review" : "Approved (3v0)");
+        let statusType = isConflict ? "Conflict" : (isDraft ? "Draft" : "Approved");
+        let statusBadge = isConflict ? "bg-status-conflict/15 text-status-conflict" : (isDraft ? "bg-status-draft/15 text-status-draft" : "bg-status-approved/15 text-status-approved");
+        let pub = isConflict ? false : (isDraft ? "pending" : (i <= 35));
+
+        benchmarkData.push({
+          id: idStr,
+          title: `Security governance standard for infrastructure tier ${i}: access controls and audit guarantees`,
+          intent: `Standardized operational compliance rules according to nDepth framework section ${i % 10 + 1}`,
+          dept: dept,
+          qVal: "Valid",
+          qValIcon: "check_circle",
+          qValClass: "text-status-approved",
+          status: status,
+          statusType: statusType,
+          statusBadge: statusBadge,
+          policy: `POL-NDEPTH-${i} §${(i % 5) + 1}`,
+          policySub: isDraft ? `Draft v${(i % 3) + 1}.0` : `Approved v${(i % 4) + 1}.0`,
+          policySubClass: isDraft ? "text-status-draft" : "text-status-approved",
+          pub: pub,
+          isConflict: isConflict,
+          targetTab: isConflict ? "adjudication-and-release" : "reviewer-workspace",
+          actionLabel: isConflict ? "Adjudicate" : "View"
+        });
+      }
+
+      // DOM Elements
+      const navLinks = document.querySelectorAll('header nav a');
+      const roleButtons = document.querySelectorAll('header .h-10 button:not(#reset-sandbox-btn):not(#open-feedback-btn)');
+      const tabs = {
+        'benchmark-hub': document.getElementById('tab-benchmark-hub'),
+        'reviewer-workspace': document.getElementById('tab-reviewer-workspace'),
+        'adjudication-and-release': document.getElementById('tab-adjudication-and-release'),
+        'employee-qa-portal': document.getElementById('tab-employee-qa-portal')
+      };
+
+      // Toast Notification Helper
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = 'px-space-md py-space-sm rounded-lg shadow-xl font-body-sm text-body-sm text-on-surface flex items-center gap-space-xs pointer-events-auto transition-all duration-300 transform translate-y-4 opacity-0 border border-border-crisp';
+        
+        let icon = 'info';
+        if (type === 'success') {
+          toast.classList.add('bg-surface-elevated');
+          icon = 'check_circle';
+        } else if (type === 'warn') {
+          toast.classList.add('bg-surface-elevated');
+          icon = 'warning';
+        } else {
+          toast.classList.add('bg-surface-elevated');
+        }
+
+        toast.innerHTML = `<span class="material-symbols-outlined text-primary text-[18px]">${icon}</span><span>${message}</span>`;
+        const container = document.getElementById('toast-container');
+        if (container) {
+          container.appendChild(toast);
+          requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-4', 'opacity-0');
+          });
+          setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => toast.remove(), 300);
+          }, 3200);
+        }
+      }
+
+      let currentRoleName = 'Administrator';
+      let activeTabId = 'benchmark-hub';
+
+      // Tab Switching Logic
+      function switchTab(targetTabId) {
+        if (!tabs[targetTabId]) return;
+        activeTabId = targetTabId;
+
+        Object.keys(tabs).forEach(id => {
+          if (tabs[id]) tabs[id].classList.add('hidden');
+        });
+
+        tabs[targetTabId].classList.remove('hidden');
+
+        navLinks.forEach(link => {
+          const path = link.getAttribute('data-path');
+          if (path === targetTabId) {
+            link.className = 'px-space-md py-space-xs font-body-sm text-body-sm bg-primary-container text-on-primary-container font-bold rounded-lg transition-colors';
+          } else {
+            link.className = 'px-space-md py-space-xs font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors';
+          }
+        });
+
+        updateFeedbackContextPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = link.getAttribute('data-path');
+          switchTab(target);
+        });
+      });
+
+      // Role button mapping
+      const roleMap = {
+        'Administrator': { tab: 'benchmark-hub', user: 'Simulated: Sarah Chen (Evaluation Lead)' },
+        'Department Reviewer': { tab: 'reviewer-workspace', user: 'Simulated: Marcus Vance (SecOps Reviewer)' },
+        'Adjudicator': { tab: 'adjudication-and-release', user: 'Simulated: Sarah Chen (Lead Adjudicator)' },
+        'Employee': { tab: 'employee-qa-portal', user: 'Simulated: Alex Miller (Staff Engineer)' }
+      };
+
+      const simUserLabel = document.getElementById('simulated-user-label');
+
+      roleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const roleName = btn.innerText.trim();
+          if (roleMap[roleName]) {
+            currentRoleName = roleName;
+            roleButtons.forEach(b => {
+              b.className = 'px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-sm text-label-sm transition-colors';
+            });
+            btn.className = 'px-space-sm py-space-xs rounded-lg bg-secondary-container text-on-secondary-container font-label-sm text-label-sm';
+            if (simUserLabel) simUserLabel.textContent = roleMap[roleName].user;
+            switchTab(roleMap[roleName].tab);
+            updateFeedbackRoleBadge();
+            showToast(`Switched view to simulated role: ${roleName}`, 'success');
+          }
+        });
+      });
+
+      function updateFeedbackRoleBadge() {
+        const badgeText = document.getElementById('feedback-role-badge-text');
+        if (badgeText && roleMap[currentRoleName]) {
+          const userPart = roleMap[currentRoleName].user.replace('Simulated: ', '');
+          badgeText.textContent = `Simulated as: ${userPart} (${currentRoleName})`;
+        }
+        updateFeedbackContextPreview();
+      }
+
+      function updateFeedbackContextPreview() {
+        const preview = document.getElementById('feedback-context-preview');
+        if (preview) {
+          const tabNames = {
+            'benchmark-hub': 'Benchmark Hub (v1.0-RC1)',
+            'reviewer-workspace': 'Reviewer Workspace (K14 Active)',
+            'adjudication-and-release': 'Adjudication Queue (K19 Conflict)',
+            'employee-qa-portal': 'Employee Q&A Portal'
+          };
+          preview.textContent = `Active View: ${tabNames[activeTabId] || activeTabId}`;
+        }
+      }
+
+      // Filter & Table State
+      let currentPage = 1;
+      const pageSize = 10;
+      let conflictsOnlyActive = false;
+
+      const searchInput = document.getElementById('benchmark-search');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const deptFilter = document.getElementById('benchmark-filter-dept');
+      const statusFilter = document.getElementById('benchmark-filter-status');
+      const conflictToggleBtn = document.getElementById('filter-conflict-quick-btn');
+      const resetFiltersBtn = document.getElementById('reset-all-filters-btn');
+      const tableBody = document.getElementById('benchmark-table-body');
+      const counterEl = document.getElementById('filter-status-counter');
+      const paginationContainer = document.getElementById('pagination-controls');
+
+      function getFilteredQuestions() {
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const dept = deptFilter ? deptFilter.value : 'ALL';
+        const status = statusFilter ? statusFilter.value : 'ALL';
+
+        return benchmarkData.filter(item => {
+          // Search matches: ID, Title, Intent, Dept, or Policy Citation
+          if (query) {
+            const matchId = item.id.toLowerCase().includes(query);
+            const matchTitle = item.title.toLowerCase().includes(query);
+            const matchIntent = item.intent.toLowerCase().includes(query);
+            const matchDept = item.dept.toLowerCase().includes(query);
+            const matchPolicy = item.policy.toLowerCase().includes(query);
+            if (!matchId && !matchTitle && !matchIntent && !matchDept && !matchPolicy) {
+              return false;
+            }
+          }
+
+          // Dept Match
+          if (dept !== 'ALL' && item.dept !== dept) {
+            return false;
+          }
+
+          // Conflicts Only Toggle
+          if (conflictsOnlyActive && !item.isConflict) {
+            return false;
+          }
+
+          // Review Status Dropdown
+          if (status !== 'ALL') {
+            if (status === 'Approved' && item.statusType !== 'Approved') return false;
+            if (status === 'Conflict' && item.statusType !== 'Conflict') return false;
+            if (status === 'Needs Rev' && item.qVal !== 'Needs Rev.' && item.statusType !== 'Needs Rev') return false;
+            if (status === 'Draft' && item.statusType !== 'Draft') return false;
+          }
+
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const filtered = getFilteredQuestions();
+        const totalFiltered = filtered.length;
+        const totalPages = Math.ceil(totalFiltered / pageSize) || 1;
+
+        if (currentPage > totalPages) {
+          currentPage = 1;
+        }
+
+        const startIndex = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(startIndex, startIndex + pageSize);
+
+        // Update Reset Filters visibility
+        const isFiltered = (searchInput && searchInput.value.trim().length > 0) || 
+                           (deptFilter && deptFilter.value !== 'ALL') || 
+                           (statusFilter && statusFilter.value !== 'ALL') || 
+                           conflictsOnlyActive;
+
+        if (resetFiltersBtn) {
+          if (isFiltered) {
+            resetFiltersBtn.classList.remove('hidden');
+            resetFiltersBtn.classList.add('flex');
+          } else {
+            resetFiltersBtn.classList.add('hidden');
+            resetFiltersBtn.classList.remove('flex');
+          }
+        }
+
+        if (clearSearchBtn) {
+          if (searchInput && searchInput.value.trim().length > 0) {
+            clearSearchBtn.classList.remove('hidden');
+          } else {
+            clearSearchBtn.classList.add('hidden');
+          }
+        }
+
+        // Update Counter
+        if (counterEl) {
+          if (totalFiltered === 0) {
+            counterEl.innerHTML = `<span class="text-status-conflict font-medium">0 of 60 questions match filter</span>`;
+          } else if (isFiltered) {
+            counterEl.innerHTML = `Showing <strong>${startIndex + 1}–${Math.min(startIndex + pageSize, totalFiltered)}</strong> of <strong>${totalFiltered}</strong> matching questions (<button class="text-primary hover:underline" id="reset-counter-link">show all 60</button>)`;
+            const resetLink = document.getElementById('reset-counter-link');
+            if (resetLink) resetLink.addEventListener('click', resetAllFilters);
+          } else {
+            counterEl.textContent = `Showing 10 of 60 questions (Benchmark v1.0-RC1)`;
+          }
+        }
+
+        // Render Rows
+        if (pageItems.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-12 px-space-md text-center">
+                <div class="flex flex-col items-center justify-center gap-space-xs text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[36px] text-on-surface-variant/60">search_off</span>
+                  <div class="font-title-md text-title-md text-on-surface font-semibold">No questions found matching your filter criteria</div>
+                  <p class="font-body-sm text-body-sm max-w-md mx-auto text-on-surface-variant">
+                    Try adjusting your keyword query, clearing selected department filters, or turning off the conflicts toggle.
+                  </p>
+                  <button class="mt-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors" id="empty-state-reset-btn">
+                    Clear All Active Filters
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+          const emptyResetBtn = document.getElementById('empty-state-reset-btn');
+          if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+        } else {
+          tableBody.innerHTML = pageItems.map(item => {
+            const isRowConflict = item.isConflict;
+            const rowBg = isRowConflict ? 'bg-status-conflict/5' : '';
+            const idColor = isRowConflict ? 'text-status-conflict' : (item.statusType === 'Draft' ? 'text-status-draft' : 'text-primary');
+            
+            let pubIcon = '';
+            if (item.pub === true) {
+              pubIcon = '<span class="material-symbols-outlined text-status-published text-[18px]" title="Published to Employee Q&A">verified</span>';
+            } else if (item.pub === 'pending') {
+              pubIcon = '<span class="material-symbols-outlined text-status-superseded text-[18px]" title="Pending Ratification">pending</span>';
+            } else {
+              pubIcon = '<span class="material-symbols-outlined text-status-superseded text-[18px]" title="Held Draft Standard">block</span>';
+            }
+
+            let actionBtn = '';
+            if (item.isConflict) {
+              actionBtn = `<button class="nav-switch-btn px-space-sm py-1 rounded bg-status-conflict text-on-background font-label-sm text-label-sm font-semibold hover:opacity-90 transition-opacity" data-qid="${item.id}" data-target="${item.targetTab}">${item.actionLabel}</button>`;
+            } else if (item.targetTab === 'employee-qa-portal') {
+              actionBtn = `<button class="nav-switch-btn text-primary hover:underline font-label-sm text-label-sm font-semibold" data-qid="${item.id}" data-target="${item.targetTab}">${item.actionLabel}</button>`;
+            } else {
+              actionBtn = `<button class="nav-switch-btn text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" data-qid="${item.id}" data-target="${item.targetTab}">${item.actionLabel}</button>`;
+            }
+
+            return `
+              <tr class="hover:bg-surface-container-high/40 transition-colors ${rowBg}">
+                <td class="py-space-md px-space-md font-label-md text-label-md ${idColor} font-semibold">${item.id}</td>
+                <td class="py-space-md px-space-md">
+                  <div class="font-semibold text-on-surface">${item.title}</div>
+                  <div class="text-on-surface-variant text-[12px] truncate max-w-[420px]">${item.intent}</div>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">${item.dept}</span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="inline-flex items-center gap-1 ${item.qValClass} font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">${item.qValIcon}</span> ${item.qVal}
+                  </span>
+                </td>
+                <td class="py-space-md px-space-md">
+                  <span class="px-space-xs py-0.5 rounded ${item.statusBadge} font-label-sm text-label-sm">${item.status}</span>
+                </td>
+                <td class="py-space-md px-space-md font-label-sm text-label-sm">
+                  <div class="text-on-surface">${item.policy}</div>
+                  <span class="${item.policySubClass} text-[11px]">${item.policySub}</span>
+                </td>
+                <td class="py-space-md px-space-md text-center">
+                  ${pubIcon}
+                </td>
+                <td class="py-space-md px-space-md text-right">
+                  ${actionBtn}
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          // Re-attach row button listeners
+          tableBody.querySelectorAll('.nav-switch-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-target');
+              const qid = btn.getAttribute('data-qid');
+              switchTab(target);
+              if (qid) {
+                showToast(`Loaded context for benchmark item ${qid}`, 'info');
+              }
+            });
+          });
+        }
+
+        // Render Pagination buttons
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        if (!paginationContainer) return;
+        let html = '';
+        for (let p = 1; p <= totalPages; p++) {
+          if (p === currentPage) {
+            html += `<button class="pagination-btn px-space-sm py-1 rounded bg-surface-elevated text-on-surface font-semibold border border-border-crisp" data-page="${p}">${p}</button>`;
+          } else {
+            html += `<button class="pagination-btn px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" data-page="${p}">${p}</button>`;
+          }
+        }
+        paginationContainer.innerHTML = html;
+
+        paginationContainer.querySelectorAll('.pagination-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentPage = parseInt(btn.getAttribute('data-page'), 10);
+            renderTable();
+          });
+        });
+      }
+
+      function resetAllFilters() {
+        if (searchInput) searchInput.value = '';
+        if (deptFilter) deptFilter.value = 'ALL';
+        if (statusFilter) statusFilter.value = 'ALL';
+        conflictsOnlyActive = false;
+        updateConflictToggleState();
+        currentPage = 1;
+        renderTable();
+        showToast('All search and table filters reset.', 'info');
+      }
+
+      function updateConflictToggleState() {
+        const toggleText = document.getElementById('conflict-toggle-text');
+        if (conflictsOnlyActive) {
+          conflictToggleBtn.className = 'px-space-sm py-space-xs rounded-lg bg-status-conflict text-on-background font-label-sm text-label-sm flex items-center gap-space-xs shadow-sm ring-1 ring-status-conflict';
+          if (toggleText) toggleText.textContent = 'Conflicts Only (Active)';
+        } else {
+          conflictToggleBtn.className = 'px-space-sm py-space-xs rounded-lg bg-surface-elevated text-on-surface hover:bg-surface-container-high transition-all font-label-sm text-label-sm flex items-center gap-space-xs border border-border-crisp/40';
+          if (toggleText) toggleText.textContent = 'Conflicts Only (5)';
+        }
+      }
+
+      // Event Listeners for Filters
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          currentPage = 1;
+          renderTable();
+        });
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          if (searchInput) {
+            searchInput.value = '';
+            currentPage = 1;
+            renderTable();
+            searchInput.focus();
+          }
+        });
+      }
+
+      if (deptFilter) {
+        deptFilter.addEventListener('change', () => {
+          currentPage = 1;
+          renderTable();
+        });
+      }
+
+      if (statusFilter) {
+        statusFilter.addEventListener('change', () => {
+          currentPage = 1;
+          renderTable();
+        });
+      }
+
+      if (conflictToggleBtn) {
+        conflictToggleBtn.addEventListener('click', () => {
+          conflictsOnlyActive = !conflictsOnlyActive;
+          updateConflictToggleState();
+          currentPage = 1;
+          renderTable();
+          if (conflictsOnlyActive) {
+            showToast('Filtered down to unresolved reviewer conflicts (5)', 'warn');
+          } else {
+            showToast('Conflicts filter cleared.', 'info');
+          }
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', resetAllFilters);
+      }
+
+      const resetSandboxBtn = document.getElementById('reset-sandbox-btn');
+      if (resetSandboxBtn) {
+        resetSandboxBtn.addEventListener('click', () => {
+          resetAllFilters();
+          showToast('Sandbox benchmark state and reviewer cache reset to defaults.', 'info');
+        });
+      }
+
+      // Freeze Benchmark Button
+      const freezeBtn = document.getElementById('freeze-version-btn');
+      if (freezeBtn) {
+        freezeBtn.addEventListener('click', () => {
+          freezeBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span> Frozen (v1.0-RC1)';
+          freezeBtn.classList.replace('bg-primary-container', 'bg-status-approved');
+          freezeBtn.classList.replace('text-on-primary-container', 'text-surface-canvas');
+          showToast('Benchmark corpus v1.0-RC1 successfully locked against further edits.', 'success');
+        });
+      }
+
+      // Reviewer Workspace: Toggle Reveal Answer
+      const toggleRevealBtn = document.getElementById('toggle-reveal-answer');
+      const expectedAnswerCard = document.getElementById('expected-answer-card');
+      const revealBtnText = document.getElementById('reveal-btn-text');
+      let answerRevealed = true;
+
+      if (toggleRevealBtn && expectedAnswerCard) {
+        toggleRevealBtn.addEventListener('click', () => {
+          answerRevealed = !answerRevealed;
+          if (answerRevealed) {
+            expectedAnswerCard.style.filter = 'none';
+            revealBtnText.textContent = 'Answer Revealed';
+            toggleRevealBtn.classList.remove('text-status-draft');
+          } else {
+            expectedAnswerCard.style.filter = 'blur(6px)';
+            revealBtnText.textContent = 'Hidden (Blind Mode)';
+            toggleRevealBtn.classList.add('text-status-draft');
+          }
+        });
+      }
+
+      // Inspect source policy button
+      const inspectBtn = document.getElementById('inspect-source-policy-btn');
+      if (inspectBtn) {
+        inspectBtn.addEventListener('click', () => {
+          showToast('Opening incident response policy v3.2 §4.1 in secure document viewer...', 'info');
+        });
+      }
+
+      // Reviewer Workspace: Submit Review
+      const submitReviewBtn = document.getElementById('submit-review-btn');
+      if (submitReviewBtn) {
+        submitReviewBtn.addEventListener('click', () => {
+          submitReviewBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span> Submitted';
+          submitReviewBtn.disabled = true;
+          submitReviewBtn.classList.replace('bg-primary-container', 'bg-status-approved');
+          showToast('Review for K14 submitted to Adjudication Queue.', 'success');
+        });
+      }
+
+      // Adjudication Save Action
+      const saveAdjudicationBtn = document.getElementById('save-adjudication-btn');
+      if (saveAdjudicationBtn) {
+        saveAdjudicationBtn.addEventListener('click', () => {
+          saveAdjudicationBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span> Decision Recorded';
+          saveAdjudicationBtn.classList.replace('bg-primary-container', 'bg-status-approved');
+          showToast('Adjudication recorded for K19. Benchmark answer updated (Release held).', 'success');
+        });
+      }
+
+      // Employee Portal: Presets & Live Search
+      const qaInput = document.getElementById('qa-search-input');
+      const qaBtn = document.getElementById('qa-submit-btn');
+      const presetPills = document.querySelectorAll('.qa-preset-pill');
+
+      presetPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const query = pill.getAttribute('data-query');
+          if (qaInput) qaInput.value = query;
+          executeQaQuery(query);
+        });
+      });
+
+      if (qaBtn) {
+        qaBtn.addEventListener('click', () => {
+          if (qaInput) executeQaQuery(qaInput.value);
+        });
+      }
+
+      function executeQaQuery(query) {
+        const lower = query.toLowerCase();
+        if (lower.includes('pto') || lower.includes('balance') || lower.includes('vacation')) {
+          showToast('Abstention triggered: Policy KITE does not access personal HRIS/PTO. Redirecting...', 'warn');
+        } else if (lower.includes('contractor') || lower.includes('k19')) {
+          showToast('Policy Notice: Contractor log access guidance is currently held in Draft status.', 'warn');
+        } else {
+          showToast('Retrieved policy-grounded answer with 100% citation confidence.', 'success');
+        }
+      }
+
+      const copyVerbatimBtn = document.getElementById('copy-verbatim-btn');
+      if (copyVerbatimBtn) {
+        copyVerbatimBtn.addEventListener('click', () => {
+          showToast('Verbatim policy citation copied to clipboard.', 'success');
+        });
+      }
+
+      // Export Modal Drawer
+      const exportModal = document.getElementById('export-modal');
+      const openExportBtn = document.getElementById('open-export-modal-btn');
+      const closeExportBtn = document.getElementById('close-export-modal-btn');
+      const cancelExportBtn = document.getElementById('cancel-export-btn');
+      const triggerDownloadBtn = document.getElementById('trigger-download-btn');
+
+      function openModal() {
+        if (exportModal) exportModal.classList.remove('hidden');
+      }
+      function closeModal() {
+        if (exportModal) exportModal.classList.add('hidden');
+      }
+
+      if (openExportBtn) openExportBtn.addEventListener('click', openModal);
+      if (closeExportBtn) closeExportBtn.addEventListener('click', closeModal);
+      if (cancelExportBtn) cancelExportBtn.addEventListener('click', closeModal);
+      if (exportModal) {
+        exportModal.addEventListener('click', (e) => {
+          if (e.target === exportModal) closeModal();
+        });
+      }
+
+      if (triggerDownloadBtn) {
+        triggerDownloadBtn.addEventListener('click', () => {
+          const selected = document.querySelector('input[name="export-pkg"]:checked')?.value || 'reviewer';
+          closeModal();
+          showToast(`Export initiated: Generating ${selected} package archive...`, 'success');
+        });
+      }
+
+      // Feedback Modal Dialog Logic
+      const feedbackModal = document.getElementById('feedback-modal');
+      const openFeedbackBtn = document.getElementById('open-feedback-btn');
+      const closeFeedbackModalBtn = document.getElementById('close-feedback-modal-btn');
+      const cancelFeedbackBtn = document.getElementById('cancel-feedback-btn');
+      const submitFeedbackBtn = document.getElementById('submit-feedback-btn');
+      const feedbackTextarea = document.getElementById('feedback-textarea');
+      const categoryLabels = document.querySelectorAll('.feedback-category-label');
+
+      function openFeedbackModal() {
+        updateFeedbackRoleBadge();
+        if (feedbackModal) feedbackModal.classList.remove('hidden');
+        if (feedbackTextarea) feedbackTextarea.focus();
+      }
+
+      function closeFeedbackModal() {
+        if (feedbackModal) feedbackModal.classList.add('hidden');
+      }
+
+      if (openFeedbackBtn) openFeedbackBtn.addEventListener('click', openFeedbackModal);
+      if (closeFeedbackModalBtn) closeFeedbackModalBtn.addEventListener('click', closeFeedbackModal);
+      if (cancelFeedbackBtn) cancelFeedbackBtn.addEventListener('click', closeFeedbackModal);
+
+      if (feedbackModal) {
+        feedbackModal.addEventListener('click', (e) => {
+          if (e.target === feedbackModal) closeFeedbackModal();
+        });
+      }
+
+      categoryLabels.forEach(label => {
+        const input = label.querySelector('input');
+        if (input) {
+          input.addEventListener('change', () => {
+            categoryLabels.forEach(l => {
+              l.classList.remove('border-primary', 'text-on-surface');
+              l.classList.add('border-border-crisp/50', 'text-on-surface-variant');
+            });
+            label.classList.add('border-primary', 'text-on-surface');
+            label.classList.remove('border-border-crisp/50', 'text-on-surface-variant');
+          });
+        }
+      });
+
+      if (submitFeedbackBtn) {
+        submitFeedbackBtn.addEventListener('click', () => {
+          const text = feedbackTextarea ? feedbackTextarea.value.trim() : '';
+          const category = document.querySelector('input[name="feedback-category"]:checked')?.value || 'General Suggestion';
+          const attachedContext = document.getElementById('feedback-attach-context')?.checked;
+
+          // Animate button feedback
+          submitFeedbackBtn.disabled = true;
+          const origHtml = submitFeedbackBtn.innerHTML;
+          submitFeedbackBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Submitting...</span>';
+
+          setTimeout(() => {
+            submitFeedbackBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Submitted!</span>';
+            submitFeedbackBtn.classList.replace('bg-primary-container', 'bg-status-approved');
+            
+            setTimeout(() => {
+              closeFeedbackModal();
+              showToast('Thank you! Your feedback has been logged.', 'success');
+              // Reset modal state
+              if (feedbackTextarea) feedbackTextarea.value = '';
+              submitFeedbackBtn.disabled = false;
+              submitFeedbackBtn.innerHTML = origHtml;
+              submitFeedbackBtn.classList.replace('bg-status-approved', 'bg-primary-container');
+            }, 600);
+          }, 450);
+        });
+      }
+
+      // Initial Table Render
+      renderTable();
+      updateFeedbackRoleBadge();
+      switchTab('benchmark-hub');
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-lg"><div class="max-w-7xl mx-auto px-margin flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant"><span>© 2025 nDepth Security. KITE Governance Platform.</span><span class="font-label-sm text-label-sm">v1.0-RC1 • 60/60 Imported</span></div></footer>
+
+</body></html>
