@@ -15,7 +15,7 @@ export default {
           },
           body: JSON.stringify({
             from: "KITE Governance <onboarding@resend.dev>",
-            to: ["aaron.ferguson@ndepthsecurity.com"],
+            to: ["sphinxman@gmail.com"],
             subject: `[KITE Feedback] ${category || "General"} (${role || "User"})`,
             text: [
               `Role: ${role || "Not specified"}`,
